@@ -1,0 +1,21 @@
+{
+  "background_color": "#fdf8f0",
+  "description": "Global Rishta Network (گلوبل رشتہ نیٹ ورک) — Connecting Hearts, Building Futures. Serious marriage proposals, Pakistan & worldwide. WhatsApp +92 316 0706005.",
+  "display": "standalone",
+  "icons": [
+    {
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "Global Rishta Network — گلوبل رشتہ نیٹ ورک",
+  "short_name": "Global Rishta",
+  "start_url": ".",
+  "theme_color": "#7b1e2b"
+}
