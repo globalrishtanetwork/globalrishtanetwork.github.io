@@ -133,7 +133,7 @@ footer .foot-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;m
       <a href="#profiles" class="hide-m" onclick="setProfileGender('Male',document.getElementById('tab-boys'))">Boys Profiles</a>
       <a href="#subscription" class="hide-m">Subscription</a>
       <a href="#contact" class="hide-m">Contact</a>
-      <button class="btn btn-sm btn-outline" id="lang-btn" onclick="toggleLang()">中文</button>
+      <button class="btn btn-sm btn-outline" id="lang-btn" onclick="toggleLang()">اردو</button>
       <span id="auth-area"><button class="btn btn-sm" onclick="openModal('login-modal')">Login</button>
       <button class="btn btn-sm btn-outline" onclick="openModal('signup-modal')">Register Now</button></span>
     </div>
@@ -665,55 +665,87 @@ async function sendMessage(){
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
 </script>
 <script>
-/* ===== Chinese / English language toggle ===== */
+/* ===== Urdu / English language toggle ===== */
 let LANG = localStorage.getItem('rm_lang') || 'en';
-const ZH = {
-"Home":"首页","Profiles":"会员","How it works":"使用方法","Login":"登录","Register Now":"立即注册",
-"Find Your":"找到您的","Life Partner":"人生伴侣",
-"View Subscription Plans":"查看订阅计划","Trusted":"值得信赖","Professional matchmaking":"专业婚介服务","Verified":"已验证","Genuine profiles":"真实会员","Private":"隐私保护","Your data is safe":"您的数据安全",
-"Why Global Rishta Network?":"为什么选择 Global Rishta Network？",
-"Safe & Private":"安全与隐私","Your contact details stay hidden until you choose to share them.":"在您选择分享之前，您的联系方式将保持隐藏。",
-"Direct Contact":"直接联系","Interested in a profile? Reach out directly on WhatsApp — no middlemen.":"对某个资料感兴趣？直接通过WhatsApp联系——无需中介。",
-"Worldwide":"全球","Proposals from Pakistan and Pakistanis living abroad — all in one place.":"巴基斯坦以及海外巴基斯坦人的征婚信息——尽在一处。",
-"How It Works":"使用方法","Three simple steps to your rishta journey.":"简单三步，开启您的寻缘之旅。",
-"Create Account":"创建账户","Build Profile":"完善资料","Add your age, city, education and partner preferences.":"添加您的年龄、城市、学历和择偶要求。",
-"Connect":"开始联系","Browse profiles and contact matches directly on WhatsApp.":"浏览会员资料，直接通过WhatsApp联系。",
-"Member Profiles":"会员资料","All":"全部","Male profiles":"男士资料","Female profiles":"女士资料","👩 Girls Profiles":"👩 女士资料","👨 Boys Profiles":"👨 男士资料","All Profiles":"全部资料","All cities":"所有城市","+ Add Your Profile":"+ 添加您的资料",
-"Loading profiles…":"正在加载会员…",
-"noprofiles":"没有符合的资料。试试清除筛选——或成为第一个加入的人！💌",
-"Your rishta is one message away 💌":"您的人生伴侣只差一条消息 💌",
-"💬 Chat on WhatsApp":"💬 在WhatsApp上聊天",
-"Contact:":"联系方式：",
-"Register Now 💍":"立即注册 💍","Create your account in seconds.":"几秒钟创建您的账户。",
-"Continue with Google":"使用谷歌继续","— or with email —":"— 或使用邮箱 —",
-"Full Name":"姓名","Email":"邮箱","Password":"密码","Create Account":"创建账户",
-"Already a member?":"已是会员？",
-"Welcome Back 👋":"欢迎回来 👋","Login to your Global Rishta Network account.":"登录您的 Global Rishta Network 账户。",
-"New here?":"新用户？","Register Now":"立即注册",
-"Your Rishta Profile 📝":"您的征婚资料 📝","This is what other members will see.":"这是其他会员将看到的内容。",
-"Display Name":"显示名称","Age":"年龄","I am a":"我是","Male":"男","Female":"女","City":"城市",
-"Education":"学历","Profession":"职业","Looking for":"寻找","Marriage":"结婚",
-"Serious Relationship":"认真的恋爱关系","Both":"两者皆可","About Me":"关于我","Save My Profile":"保存我的资料",
-"💬 Messages":"💬 消息","My Profile":"我的资料","Logout":"退出登录",
-"💬 Message":"💬 消息","demo":"示例",
-"Type a message…":"输入消息…","Send":"发送","← Back":"← 返回",
-"loadingConvos":"正在加载对话…",
-"noConvos":"还没有消息。<br>去<b>会员</b>页面，点击某人资料上的<b>💬 消息</b>开始聊天——订阅后即可无限聊天！",
-"convoError":"无法加载消息，请重试。",
-"threadLoading":"正在加载…",
-"threadEmpty":"打个招呼吧！👋<br>订阅后即可无限聊天。",
-"threadError":"无法加载聊天。",
-"messagesLeft":"💬 今天还剩 {n} 条消息",
-"premiumActive":"⭐ 高级会员已激活——无限消息",
-"premiumTitle":"⭐ 升级高级会员",
-"premiumDesc":"您今天的消息额度已用完。<br>升级<b>高级会员</b>，畅享<b>无限聊天</b>。",
-"buyPremium":"💬 在WhatsApp上购买高级会员",
-"sendFail":"消息发送失败，请重试。",
-"e.g. Ahmed Khan":"例如：Ahmed Khan","you@email.com":"您的邮箱","Min. 6 characters":"至少6个字符",
-"Your password":"您的密码","e.g. 26":"例如：26","e.g. Karachi":"例如：卡拉奇",
-"e.g. MA Journalism":"例如：新闻学硕士","e.g. Teacher":"例如：教师",
-"A few lines about yourself and your ideal partner…":"简单介绍一下自己和理想伴侣…",
-"Global Rishta Network — Find Your Life Partner":"Global Rishta Network — 找到您的人生伴侣"
+if(LANG!=='ur') LANG='en'; /* old 'zh' (and anything else) maps to English */
+const UR = {
+"Home":"ہوم","Girls Profiles":"لڑکیوں کے رشتے","Boys Profiles":"لڑکوں کے رشتے","Subscription":"سبسکرپشن","Contact":"رابطہ",
+"Login":"لاگ ان","Register Now":"رجسٹر کریں",
+"Connecting Hearts, Building Futures — Pakistan & Worldwide":"دلوں کو جوڑیں، روشن مستقبل بنائیں — پاکستان اور دنیا بھر میں",
+"Find Your":"اپنا","Life Partner":"جیون ساتھی تلاش کریں",
+"Pakistan's trusted matrimonial & matchmaking service for serious marriage proposals. Create your account, choose a subscription plan, and let our team help you find your life partner.":"پاکستان کی قابلِ اعتماد رشتہ سروس، صرف سنجیدہ شادی کے رشتوں کے لیے۔ اکاؤنٹ بنائیں، سبسکرپشن پلان منتخب کریں، اور ہماری ٹیم کو آپ کے لیے جیون ساتھی تلاش کرنے دیں۔",
+"View Subscription Plans":"سبسکرپشن پلانز دیکھیں",
+"Trusted":"قابلِ اعتماد","Professional matchmaking":"پیشہ ورانہ رشتہ سروس","Verified":"تصدیق شدہ","Genuine profiles":"اصل پروفائلز","Private":"رازداری","Your data is safe":"آپ کا ڈیٹا محفوظ ہے",
+"Why Global Rishta Network?":"گلوبل رشتہ نیٹ ورک کیوں؟",
+"Built for people who are serious about marriage — professional, safe and confidential.":"ان لوگوں کے لیے جو شادی کے بارے میں سنجیدہ ہیں — پیشہ ورانہ، محفوظ اور خفیہ۔",
+"Premium Matchmaking":"پریمیم رشتہ سروس","Subscription members get personal matchmaking support from our team on WhatsApp.":"سبسکرپشن ممبرز کو ہماری ٹیم کی طرف سے واٹس ایپ پر ذاتی رشتہ مدد ملتی ہے۔",
+"Safe & Private":"محفوظ اور خفیہ","Your contact details stay hidden until you choose to share them.":"آپ کی رابطہ تفصیلات اس وقت تک چھپی رہتی ہیں جب تک آپ خود شیئر نہ کریں۔",
+"Direct Contact":"براہِ راست رابطہ","Interested in a profile? Reach out directly on WhatsApp — no middlemen.":"کسی پروفائل میں دلچسپی ہے؟ واٹس ایپ پر براہِ راست رابطہ کریں — کوئی درمیانی آدمی نہیں۔",
+"Worldwide":"دنیا بھر میں","Proposals from Pakistan and Pakistanis living abroad — all in one place.":"پاکستان اور بیرونِ ملک پاکستانیوں کے رشتے — سب ایک ہی جگہ۔",
+"How It Works":"طریقہ کار","Three simple steps to your rishta journey.":"آپ کے رشتے کے سفر کے تین آسان مراحل۔",
+"Create Account":"اکاؤنٹ بنائیں","Register with your name, email, WhatsApp number, gender and city.":"اپنے نام، ای میل، واٹس ایپ نمبر، جنس اور شہر کے ساتھ رجسٹر کریں۔",
+"Build Profile":"پروفائل بنائیں","Add your age, city, education and partner preferences.":"اپنی عمر، شہر، تعلیم اور ساتھی کی پسند شامل کریں۔",
+"Subscribe & Connect":"سبسکرائب کریں اور رابطہ کریں","Choose a subscription plan, pay via JazzCash, and connect with matches through our team.":"سبسکرپشن پلان منتخب کریں، جاز کیش سے ادائیگی کریں، اور ہماری ٹیم کے ذریعے رشتوں سے رابطہ کریں۔",
+"Member Profiles":"ممبر پروفائلز",
+"Girls and boys profiles are shown separately. Register and subscribe to appear here and connect with matches.":"لڑکیوں اور لڑکوں کی پروفائلز الگ الگ دکھائی جاتی ہیں۔ یہاں آنے اور رشتوں سے رابطے کے لیے رجسٹر اور سبسکرائب کریں۔",
+"All Profiles":"تمام پروفائلز","All cities":"تمام شہر","+ Add Your Profile":"+ اپنی پروفائل شامل کریں",
+"Loading profiles…":"پروفائلز لوڈ ہو رہی ہیں…",
+"noprofiles":"کوئی پروفائل نہیں ملی۔ فلٹر ختم کر کے دیکھیں — یا سب سے پہلے شامل ہوں! 💍",
+"Subscription Plans":"سبسکرپشن پلانز",
+"Choose the plan that suits you. Pay easily via JazzCash QR code, then contact us on WhatsApp with your payment screenshot to activate your subscription.":"اپنے لیے مناسب پلان منتخب کریں۔ جاز کیش QR کوڈ سے آسانی سے ادائیگی کریں، پھر سبسکرپشن فعال کرنے کے لیے ادائیگی کا اسکرین شاٹ واٹس ایپ پر بھیجیں۔",
+"1 Month":"1 مہینہ","2 Months":"2 مہینے","3 Months":"3 مہینے","6 Months":"6 مہینے","1 Year":"1 سال","Lifetime":"تاحیات",
+"Most Popular":"سب سے مقبول","Subscribe Now":"ابھی سبسکرائب کریں",
+"Full profile listing":"مکمل پروفائل لسٹنگ","Lifetime profile listing":"تاحیات پروفائل لسٹنگ",
+"Matchmaking support":"رشتہ مدد","Priority matchmaking":"ترجیحی رشتہ سروس","Personal matchmaking":"ذاتی رشتہ سروس",
+"WhatsApp assistance":"واٹس ایپ مدد","Priority WhatsApp support":"ترجیحی واٹس ایپ مدد",
+"Pay via JazzCash":"جاز کیش سے ادائیگی کریں",
+"Choose your subscription plan above.":"اوپر اپنا سبسکرپشن پلان منتخب کریں۔",
+"Scan the JazzCash QR code and complete your payment.":"جاز کیش QR کوڈ اسکین کریں اور ادائیگی مکمل کریں۔",
+"Our team will activate your subscription and start your matchmaking.":"ہماری ٹیم آپ کی سبسکرپشن فعال کر کے رشتہ تلاش شروع کر دے گی۔",
+"💬 Send Payment Screenshot on WhatsApp":"💬 ادائیگی کا اسکرین شاٹ واٹس ایپ پر بھیجیں",
+"🛡️ Trusted Service":"🛡️ قابلِ اعتماد سروس","✅ Genuine Profiles":"✅ اصل پروفائلز",
+"🔒 Secure & Confidential":"🔒 محفوظ اور خفیہ","🌍 Pakistan & Worldwide":"🌍 پاکستان اور دنیا بھر میں",
+"Global Rishta Network":"گلوبل رشتہ نیٹ ورک",
+"Your rishta is one message away 💌":"آپ کا رشتہ صرف ایک پیغام کی دوری پر ہے 💌",
+"Chat with our team directly on WhatsApp for registration, subscription and matchmaking guidance.":"رجسٹریشن، سبسکرپشن اور رشتہ رہنمائی کے لیے ہماری ٹیم سے واٹس ایپ پر براہِ راست بات کریں۔",
+"💬 Chat on WhatsApp":"💬 واٹس ایپ پر بات کریں",
+"گلوبل رشتہ نیٹ ورک — Connecting Hearts, Building Futures.":"گلوبل رشتہ نیٹ ورک — دلوں کو جوڑیں، روشن مستقبل بنائیں۔",
+"Trusted matrimonial & matchmaking service for serious marriage proposals — Pakistan & worldwide.":"سنجیدہ شادی کے رشتوں کے لیے قابلِ اعتماد رشتہ سروس — پاکستان اور دنیا بھر میں۔",
+"Contact:":"رابطہ:",
+"© Global Rishta Network. All rights reserved.":"© گلوبل رشتہ نیٹ ورک۔ جملہ حقوق محفوظ ہیں۔",
+"Register Now 💍":"رجسٹر کریں 💍",
+"Create your account, then choose a subscription plan to activate your profile and matchmaking.":"اپنا اکاؤنٹ بنائیں، پھر پروفائل اور رشتہ سروس فعال کرنے کے لیے سبسکرپشن پلان منتخب کریں۔",
+"Continue with Google":"گوگل کے ساتھ جاری رکھیں","— or with email —":"— یا ای میل کے ساتھ —",
+"Full Name":"پورا نام","Email":"ای میل","Phone / WhatsApp Number":"فون / واٹس ایپ نمبر",
+"Gender":"جنس","Female (Girl)":"خاتون (لڑکی)","Male (Boy)":"مرد (لڑکا)",
+"City":"شہر","Password":"پاس ورڈ",
+"Already a member?":"پہلے سے ممبر ہیں؟",
+"Welcome Back 👋":"خوش آمدید 👋","Login to your Global Rishta Network account.":"اپنے گلوبل رشتہ نیٹ ورک اکاؤنٹ میں لاگ ان کریں۔",
+"New here?":"نئے ہیں؟",
+"Your Rishta Profile 📝":"آپ کی رشتہ پروفائل 📝","This is what other members will see.":"یہی دوسرے ممبرز دیکھیں گے۔",
+"Display Name":"ظاہر ہونے والا نام","Age":"عمر","I am a":"میں ہوں","Male":"مرد","Female":"خاتون",
+"Education":"تعلیم","Profession":"پیشہ","Looking for":"تلاش ہے","Marriage":"شادی",
+"Serious Relationship":"سنجیدہ تعلق","Both":"دونوں","About Me":"میرے بارے میں","Save My Profile":"میری پروفائل محفوظ کریں",
+"💬 Messages":"💬 پیغامات","My Profile":"میری پروفائل","Logout":"لاگ آؤٹ",
+"💬 Message":"💬 پیغام بھیجیں","demo":"نمونہ",
+"Type a message…":"پیغام لکھیں…","Send":"بھیجیں","← Back":"← واپس",
+"loadingConvos":"گفتگو لوڈ ہو رہی ہے…",
+"noConvos":"ابھی کوئی پیغام نہیں۔<br>پروفائلز دیکھیں اور کسی پر <b>💬 پیغام بھیجیں</b> دبائیں — لامحدود چیٹ کے لیے سبسکرائب کریں!",
+"convoError":"پیغامات لوڈ نہیں ہو سکے۔ دوبارہ کوشش کریں۔",
+"threadLoading":"لوڈ ہو رہا ہے…",
+"threadEmpty":"السلام علیکم کہیں! 👋<br>لامحدود چیٹ کے لیے سبسکرائب کریں۔",
+"threadError":"چیٹ لوڈ نہیں ہو سکی۔",
+"messagesLeft":"💬 آج {n} پیغامات باقی ہیں",
+"premiumActive":"⭐ پریمیم فعال ہے — لامحدود پیغامات",
+"premiumTitle":"⭐ پریمیم لیں",
+"premiumDesc":"آج کے {n} پیغامات ختم ہو گئے۔<br>سبسکرپشن پلان کے ساتھ <b>لامحدود چیٹ</b> حاصل کریں۔",
+"buyPremium":"💬 واٹس ایپ پر پریمیم خریدیں",
+"sendFail":"پیغام نہیں بھیجا جا سکا — دوبارہ کوشش کریں۔",
+"e.g. Ahmed Khan":"مثلاً احمد خان","you@email.com":"آپ کی ای میل","e.g. 03xx-xxxxxxx":"مثلاً 03xx-xxxxxxx",
+"Min. 6 characters":"کم از کم 6 حروف","Your password":"آپ کا پاس ورڈ","e.g. 26":"مثلاً 26",
+"e.g. Karachi":"مثلاً کراچی","e.g. MA Journalism":"مثلاً ایم اے صحافت","e.g. Teacher":"مثلاً استاد",
+"A few lines about yourself and your ideal partner…":"اپنے اور اپنے مثالی ساتھی کے بارے میں چند سطریں…",
+"Global Rishta Network — Find Your Life Partner":"گلوبل رشتہ نیٹ ورک — اپنا جیون ساتھی تلاش کریں"
 };
 const EN = {
 "noprofiles":"No profiles match. Try clearing filters — or be the first to join! 💍",
@@ -729,29 +761,32 @@ const EN = {
 "premiumDesc":"You used your {n} messages for today.<br>Get <b>unlimited chat</b> with a subscription plan.",
 "buyPremium":"💬 Buy Premium on WhatsApp",
 "sendFail":"Message not sent — please try again.",
-"demo":"demo"
+"demo":"demo",
+"Global Rishta Network — Find Your Life Partner":"Global Rishta Network — Find Your Life Partner"
 };
-function t(k){ const D=(LANG==='zh'?ZH:EN); return D[k]!==undefined?D[k]:k; }
+function t(k){ const D=(LANG==='ur'?UR:EN); return D[k]!==undefined?D[k]:k; }
 function applyLang(){
+  document.documentElement.lang=(LANG==='ur'?'ur':'en');
+  document.documentElement.dir=(LANG==='ur'?'rtl':'ltr');
   document.querySelectorAll('body *').forEach(el=>{
     if(el.children.length===0){
       const txt=el.textContent.trim(); if(!txt) return;
-      if(LANG==='zh'){
-        if(el.dataset.en===undefined){ if(ZH[txt]!==undefined){ el.dataset.en=txt; el.textContent=ZH[txt]; } }
-        else if(ZH[el.dataset.en]!==undefined){ el.textContent=ZH[el.dataset.en]; }
+      if(LANG==='ur'){
+        if(el.dataset.en===undefined){ if(UR[txt]!==undefined){ el.dataset.en=txt; el.textContent=UR[txt]; } }
+        else if(UR[el.dataset.en]!==undefined){ el.textContent=UR[el.dataset.en]; }
       }else if(el.dataset.en!==undefined){ el.textContent=el.dataset.en; }
     }
   });
   document.querySelectorAll('[placeholder]').forEach(el=>{
     const cur=el.getAttribute('placeholder');
-    if(LANG==='zh'){ if(!el.dataset.ph) el.dataset.ph=cur; if(ZH[el.dataset.ph]!==undefined) el.setAttribute('placeholder',ZH[el.dataset.ph]); }
+    if(LANG==='ur'){ if(!el.dataset.ph) el.dataset.ph=cur; if(UR[el.dataset.ph]!==undefined) el.setAttribute('placeholder',UR[el.dataset.ph]); }
     else if(el.dataset.ph){ el.setAttribute('placeholder',el.dataset.ph); }
   });
   document.title=t("Global Rishta Network — Find Your Life Partner");
-  const b=document.getElementById('lang-btn'); if(b) b.textContent=(LANG==='zh'?'EN':'中文');
+  const b=document.getElementById('lang-btn'); if(b) b.textContent=(LANG==='ur'?'EN':'اردو');
   try{localStorage.setItem('rm_lang',LANG);}catch(e){}
 }
-function toggleLang(){ LANG=(LANG==='zh'?'en':'zh'); applyLang(); renderProfiles(); }
+function toggleLang(){ LANG=(LANG==='ur'?'en':'ur'); applyLang(); renderProfiles(); }
 document.addEventListener('DOMContentLoaded',()=>applyLang());
 </script>
 </body>
