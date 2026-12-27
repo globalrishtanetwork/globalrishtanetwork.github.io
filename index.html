@@ -18,7 +18,7 @@
 {"@context":"https://schema.org","@type":"Organization","name":"Global Rishta Network","alternateName":"گلوبل رشتہ نیٹ ورک","slogan":"Connecting Hearts, Building Futures","url":"https://globalrishtanetwork.github.io/","logo":"https://globalrishtanetwork.github.io/images/banner-1.jpg","contactPoint":{"@type":"ContactPoint","telephone":"+92-316-0706005","contactType":"customer service","availableLanguage":["English","Urdu"]}}
 </script>
 <meta property="og:title" content="Global Rishta Network — Find Your Life Partner">
-<meta property="og:description" content="Free rishta & dating platform. Create your profile, chat with matches, find your life partner. 100% free to join.">
+<meta property="og:description" content="Trusted matrimonial & matchmaking service. Create your profile, choose a subscription plan, and find your life partner. WhatsApp +92 316 0706005.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://globalrishtanetwork.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -101,6 +101,24 @@ footer a{color:var(--gold)}
 .banner-hero .urdu-name{font-size:30px;color:var(--maroon);font-weight:800;margin-top:14px}
 .banner-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .banner-gallery img{width:100%;border-radius:18px;box-shadow:0 6px 22px rgba(0,0,0,.14)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.price-card{background:#fff;border:2px solid #f0e2c8;border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.07);position:relative}
+.price-card.featured{border-color:var(--gold);transform:translateY(-4px)}
+.price-card .plan{font-size:18px;font-weight:800;color:var(--maroon);letter-spacing:.4px;text-transform:uppercase}
+.price-card .price{font-size:34px;font-weight:900;color:var(--ink);margin:10px 0 2px}
+.price-card .price small{font-size:15px;color:var(--muted);font-weight:700}
+.price-card ul{list-style:none;margin:16px 0 20px;color:#555;font-size:14px}
+.price-card li{padding:5px 0;border-bottom:1px solid #f6ecd9}
+.price-card li:last-child{border-bottom:none}
+.plan-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#3a2a08;font-size:12px;font-weight:800;border-radius:20px;padding:3px 16px;white-space:nowrap}
+.pay-box{margin-top:36px;background:#fff;border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:34px 26px;display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center}
+.pay-box img{width:100%;max-width:260px;border-radius:16px;border:2px solid #f0e2c8;display:block;margin:auto}
+.pay-box h3{color:var(--maroon);font-size:24px;margin-bottom:10px}
+.pay-box ol{margin:12px 0 18px 20px;color:#444}
+.trust-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.trust-badge{background:#fff;border:1.5px solid #f0e2c8;border-radius:30px;padding:9px 20px;font-weight:700;color:var(--maroon);font-size:14px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+footer .foot-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:14px 0;font-size:15px}
+@media(max-width:720px){.pay-box{grid-template-columns:1fr;text-align:center}.pay-box ol{text-align:left}}
 @media(max-width:640px){.hero h1{font-size:32px}.nav-links a.hide-m{display:none}}
 </style>
 </head>
@@ -111,11 +129,13 @@ footer a{color:var(--gold)}
     <div class="logo">Global <span>Rishta Network</span> 💍</div>
     <div class="nav-links">
       <a href="#home" class="hide-m">Home</a>
-      <a href="#profiles" class="hide-m">Profiles</a>
-      <a href="#how" class="hide-m">How it works</a>
+      <a href="#profiles" class="hide-m" onclick="setProfileGender('Female',document.getElementById('tab-girls'))">Girls Profiles</a>
+      <a href="#profiles" class="hide-m" onclick="setProfileGender('Male',document.getElementById('tab-boys'))">Boys Profiles</a>
+      <a href="#subscription" class="hide-m">Subscription</a>
+      <a href="#contact" class="hide-m">Contact</a>
       <button class="btn btn-sm btn-outline" id="lang-btn" onclick="toggleLang()">中文</button>
       <span id="auth-area"><button class="btn btn-sm" onclick="openModal('login-modal')">Login</button>
-      <button class="btn btn-sm btn-outline" onclick="openModal('signup-modal')">Join Free</button></span>
+      <button class="btn btn-sm btn-outline" onclick="openModal('signup-modal')">Register Now</button></span>
     </div>
   </div>
 </header>
@@ -128,13 +148,13 @@ footer a{color:var(--gold)}
 </div>
 <div class="hero" id="home">
   <h1><span>Find Your</span> <span>Life Partner</span></h1>
-  <p>Pakistan's free, trusted platform for marriage proposals &amp; serious relationships. Create your profile in 2 minutes — 100% free, forever.</p>
+  <p>Pakistan's trusted matrimonial &amp; matchmaking service for serious marriage proposals. Create your account, choose a subscription plan, and let our team help you find your life partner.</p>
   <div class="hero-cta">
-    <button class="btn" onclick="openModal('signup-modal')">Create Free Profile</button>
-    <a class="btn btn-outline" href="#profiles">Browse Profiles</a>
+    <button class="btn" onclick="openModal('signup-modal')">Register Now</button>
+    <a class="btn btn-outline" href="#subscription">View Subscription Plans</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>100% Free</b><small>No hidden charges</small></div>
+    <div class="stat"><b>Trusted</b><small>Professional matchmaking</small></div>
     <div class="stat"><b>Verified</b><small>Genuine profiles</small></div>
     <div class="stat"><b>Private</b><small>Your data is safe</small></div>
   </div>
@@ -142,9 +162,9 @@ footer a{color:var(--gold)}
 
 <section>
   <h2 class="sec-title">Why Global Rishta Network?</h2>
-  <p class="sec-sub">Built for people who are serious about marriage — simple, safe and completely free.</p>
+  <p class="sec-sub">Built for people who are serious about marriage — professional, safe and confidential.</p>
   <div class="cards">
-    <div class="card"><div class="ico">💯</div><h3>Completely Free</h3><p>No membership fees, no premium locks. Every feature free for everyone.</p></div>
+    <div class="card"><div class="ico">👑</div><h3>Premium Matchmaking</h3><p>Subscription members get personal matchmaking support from our team on WhatsApp.</p></div>
     <div class="card"><div class="ico">🛡️</div><h3>Safe &amp; Private</h3><p>Your contact details stay hidden until you choose to share them.</p></div>
     <div class="card"><div class="ico">💬</div><h3>Direct Contact</h3><p>Interested in a profile? Reach out directly on WhatsApp — no middlemen.</p></div>
     <div class="card"><div class="ico">🌍</div><h3>Worldwide</h3><p>Proposals from Pakistan and Pakistanis living abroad — all in one place.</p></div>
@@ -155,15 +175,15 @@ footer a{color:var(--gold)}
   <h2 class="sec-title">How It Works</h2>
   <p class="sec-sub">Three simple steps to your rishta journey.</p>
   <div class="steps">
-    <div class="step"><div class="num">1</div><h3>Create Account</h3><p>Sign up free with email or Google in under a minute.</p></div>
+    <div class="step"><div class="num">1</div><h3>Create Account</h3><p>Register with your name, email, WhatsApp number, gender and city.</p></div>
     <div class="step"><div class="num">2</div><h3>Build Profile</h3><p>Add your age, city, education and partner preferences.</p></div>
-    <div class="step"><div class="num">3</div><h3>Connect</h3><p>Browse profiles and contact matches directly on WhatsApp.</p></div>
+    <div class="step"><div class="num">3</div><h3>Subscribe &amp; Connect</h3><p>Choose a subscription plan, pay via JazzCash, and connect with matches through our team.</p></div>
   </div>
 </section>
 
 <section id="profiles">
   <h2 class="sec-title">Member Profiles</h2>
-  <p class="sec-sub">Real members joining every day. Create your free account to appear here.</p>
+  <p class="sec-sub">Girls and boys profiles are shown separately. Register and subscribe to appear here and connect with matches.</p>
   <div class="gender-tabs" role="tablist" aria-label="Choose girls or boys profiles">
     <button type="button" class="gender-tab active" id="tab-girls" role="tab" aria-selected="true" onclick="setProfileGender('Female',this)">👩 Girls Profiles<small>لڑکیوں کے رشتے</small><span class="cnt" id="cnt-girls"></span></button>
     <button type="button" class="gender-tab" id="tab-boys" role="tab" aria-selected="false" onclick="setProfileGender('Male',this)">👨 Boys Profiles<small>لڑکوں کے رشتے</small><span class="cnt" id="cnt-boys"></span></button>
@@ -171,11 +191,46 @@ footer a{color:var(--gold)}
   </div>
   <div class="toolbar">
     <select id="filter-city" onchange="renderProfiles()"><option value="">All cities</option></select>
-    <button class="btn btn-sm btn-maroon" onclick="openModal('signup-modal')">+ Add Your Profile Free</button>
+    <button class="btn btn-sm btn-maroon" onclick="openModal('signup-modal')">+ Add Your Profile</button>
   </div>
   <div class="profiles-grid" id="profiles-grid"><p style="color:var(--muted)">Loading profiles…</p></div>
 </section>
 
+
+
+<section id="subscription">
+  <h2 class="sec-title">Subscription Plans</h2>
+  <p class="sec-sub">Choose the plan that suits you. Pay easily via JazzCash QR code, then contact us on WhatsApp with your payment screenshot to activate your subscription.</p>
+  <div class="pricing-grid">
+    <div class="price-card"><div class="plan">1 Month</div><div class="price"><small>Rs</small> 3,000</div><ul><li>Full profile listing</li><li>Matchmaking support</li><li>WhatsApp assistance</li></ul><a class="btn btn-maroon" target="_blank" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20want%20the%201%20Month%20subscription%20(Rs%203,000)%20on%20Global%20Rishta%20Network.">Subscribe Now</a></div>
+    <div class="price-card"><div class="plan">2 Months</div><div class="price"><small>Rs</small> 5,000</div><ul><li>Full profile listing</li><li>Matchmaking support</li><li>WhatsApp assistance</li></ul><a class="btn btn-maroon" target="_blank" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20want%20the%202%20Months%20subscription%20(Rs%205,000)%20on%20Global%20Rishta%20Network.">Subscribe Now</a></div>
+    <div class="price-card featured"><span class="plan-badge">Most Popular</span><div class="plan">3 Months</div><div class="price"><small>Rs</small> 7,000</div><ul><li>Full profile listing</li><li>Priority matchmaking</li><li>WhatsApp assistance</li></ul><a class="btn btn-maroon" target="_blank" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20want%20the%203%20Months%20subscription%20(Rs%207,000)%20on%20Global%20Rishta%20Network.">Subscribe Now</a></div>
+    <div class="price-card"><div class="plan">6 Months</div><div class="price"><small>Rs</small> 10,000</div><ul><li>Full profile listing</li><li>Priority matchmaking</li><li>WhatsApp assistance</li></ul><a class="btn btn-maroon" target="_blank" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20want%20the%206%20Months%20subscription%20(Rs%2010,000)%20on%20Global%20Rishta%20Network.">Subscribe Now</a></div>
+    <div class="price-card"><div class="plan">1 Year</div><div class="price"><small>Rs</small> 150,000</div><ul><li>Full profile listing</li><li>Personal matchmaking</li><li>Priority WhatsApp support</li></ul><a class="btn btn-maroon" target="_blank" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20want%20the%201%20Year%20subscription%20(Rs%20150,000)%20on%20Global%20Rishta%20Network.">Subscribe Now</a></div>
+    <div class="price-card"><div class="plan">Lifetime</div><div class="price"><small>Rs</small> 500,000</div><ul><li>Lifetime profile listing</li><li>Personal matchmaking</li><li>Priority WhatsApp support</li></ul><a class="btn btn-maroon" target="_blank" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20want%20the%20Lifetime%20subscription%20(Rs%20500,000)%20on%20Global%20Rishta%20Network.">Subscribe Now</a></div>
+  </div>
+  <div class="pay-box">
+    <div><img src="images/jazzcash-qr.jpg" alt="JazzCash QR code — Global Rishta Network subscription payment" loading="lazy"></div>
+    <div>
+      <h3>Pay via JazzCash</h3>
+      <p>Scan the QR code and pay your subscription amount via JazzCash. Then contact us on WhatsApp <a href="https://wa.me/923160706005" target="_blank" style="color:var(--maroon);font-weight:700">009231607060005</a> with your payment screenshot to activate your subscription.</p>
+      <ol>
+        <li>Choose your subscription plan above.</li>
+        <li>Scan the JazzCash QR code and complete your payment.</li>
+        <li>Send the payment screenshot on WhatsApp: <b>009231607060005</b>.</li>
+        <li>Our team will activate your subscription and start your matchmaking.</li>
+      </ol>
+      <a class="btn" style="background:#25d366;color:#fff" target="_blank" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20have%20paid%20via%20JazzCash%20for%20my%20Global%20Rishta%20Network%20subscription.%20Here%20is%20my%20payment%20screenshot.">💬 Send Payment Screenshot on WhatsApp</a>
+      <p style="margin-top:14px;color:var(--muted);font-size:14px">Prefer to talk first? Contact us on WhatsApp <a href="https://wa.me/923160706005" target="_blank" style="color:var(--maroon);font-weight:700">009231607060005</a> for subscription guidance.</p>
+    </div>
+  </div>
+  <div class="trust-row">
+    <span class="trust-badge">🛡️ Trusted Service</span>
+    <span class="trust-badge">✅ Genuine Profiles</span>
+    <span class="trust-badge">🔒 Secure &amp; Confidential</span>
+    <span class="trust-badge">🌍 Pakistan &amp; Worldwide</span>
+  </div>
+</section>
 
 <section id="services">
   <h2 class="sec-title">Global Rishta Network</h2>
@@ -187,16 +242,25 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
-<section style="text-align:center;background:linear-gradient(135deg,var(--maroon),var(--maroon-d));border-radius:24px;color:#fff">
+<section id="contact" style="text-align:center;background:linear-gradient(135deg,var(--maroon),var(--maroon-d));border-radius:24px;color:#fff">
   <h2 style="font-size:30px;margin-bottom:10px">Your rishta is one message away 💌</h2>
-  <p style="opacity:.9;margin-bottom:22px">Chat with us directly on WhatsApp — no signup needed.</p>
+  <p style="opacity:.9;margin-bottom:22px">Chat with our team directly on WhatsApp for registration, subscription and matchmaking guidance.</p>
   <a class="btn" style="background:#25d366;color:#fff" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20want%20to%20create%20my%20rishta%20profile." target="_blank">💬 Chat on WhatsApp</a>
 </section>
 
 <footer>
   <div class="logo" style="margin-bottom:8px">Global <span>Rishta Network</span> 💍</div>
-  <p>گلوبل رشتہ نیٹ ورک — Connecting Hearts, Building Futures.</p><p>Free rishta &amp; dating platform — made with ❤️ for everyone seeking a life partner.</p>
-  <p style="margin-top:10px;font-size:14px"><span>Contact:</span> <a href="https://wa.me/923160706005" target="_blank">WhatsApp +92 316 0706005</a></p>
+  <p>گلوبل رشتہ نیٹ ورک — Connecting Hearts, Building Futures.</p>
+  <p>Trusted matrimonial &amp; matchmaking service for serious marriage proposals — Pakistan &amp; worldwide.</p>
+  <div class="foot-links">
+    <a href="#home">Home</a>
+    <a href="#profiles">Girls Profiles</a>
+    <a href="#profiles">Boys Profiles</a>
+    <a href="#subscription">Subscription</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p style="font-size:14px"><span>Contact:</span> <a href="https://wa.me/923160706005" target="_blank">WhatsApp 009231607060005</a> &nbsp;|&nbsp; <a href="mailto:tahiradnan819@gmail.com">tahiradnan819@gmail.com</a></p>
+  <p style="margin-top:10px;font-size:13px;opacity:.85">© Global Rishta Network. All rights reserved.</p>
 </footer>
 
 <a class="wa-float" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20am%20interested%20in%20Global Rishta Network." target="_blank" title="Chat on WhatsApp">💬</a>
@@ -205,14 +269,18 @@ footer a{color:var(--gold)}
 <div class="modal-bg" id="signup-modal">
   <div class="modal">
     <span class="x" onclick="closeModal('signup-modal')">×</span>
-    <h2>Join Free 💍</h2><p class="sub">Create your account in seconds.</p>
+    <h2>Register Now 💍</h2><p class="sub">Create your account, then choose a subscription plan to activate your profile and matchmaking.</p>
     <div class="err" id="signup-err"></div>
     <button class="google-btn" onclick="googleLogin()"><span style="font-size:20px">G</span> Continue with Google</button>
     <div class="divider">— or with email —</div>
     <div class="field"><label>Full Name</label><input id="su-name" placeholder="e.g. Ahmed Khan"></div>
     <div class="field"><label>Email</label><input id="su-email" type="email" placeholder="you@email.com"></div>
+    <div class="field"><label>Phone / WhatsApp Number</label><input id="su-phone" type="tel" placeholder="e.g. 03xx-xxxxxxx"></div>
+    <div class="field"><label>Gender</label><select id="su-gender"><option value="Female">Female (Girl)</option><option value="Male">Male (Boy)</option></select></div>
+    <div class="field"><label>City</label><input id="su-city" placeholder="e.g. Karachi"></div>
     <div class="field"><label>Password</label><input id="su-pass" type="password" placeholder="Min. 6 characters"></div>
-    <button class="btn btn-maroon w100" onclick="emailSignup()">Create Free Account</button>
+    <button class="btn btn-maroon w100" onclick="emailSignup()">Create Account</button>
+    <p style="text-align:center;margin-top:10px;font-size:13px;color:var(--muted)">After registration, choose a <a href="#subscription" onclick="closeModal('signup-modal')" style="color:var(--maroon);font-weight:700">subscription plan</a> and pay via JazzCash to activate.</p>
     <p style="text-align:center;margin-top:12px;font-size:14px"><span>Already a member?</span> <a href="#" onclick="switchModal('signup-modal','login-modal');return false" style="color:var(--maroon);font-weight:700">Login</a></p>
   </div>
 </div>
@@ -228,7 +296,7 @@ footer a{color:var(--gold)}
     <div class="field"><label>Email</label><input id="li-email" type="email" placeholder="you@email.com"></div>
     <div class="field"><label>Password</label><input id="li-pass" type="password" placeholder="Your password"></div>
     <button class="btn btn-maroon w100" onclick="emailLogin()">Login</button>
-    <p style="text-align:center;margin-top:12px;font-size:14px"><span>New here?</span> <a href="#" onclick="switchModal('login-modal','signup-modal');return false" style="color:var(--maroon);font-weight:700">Join free</a></p>
+    <p style="text-align:center;margin-top:12px;font-size:14px"><span>New here?</span> <a href="#" onclick="switchModal('login-modal','signup-modal');return false" style="color:var(--maroon);font-weight:700">Register Now</a></p>
   </div>
 </div>
 
@@ -283,13 +351,28 @@ document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>
 function showErr(id,msg){const e=document.getElementById(id);e.textContent=msg;e.style.display='block'}
 function hideErr(id){document.getElementById(id).style.display='none'}
 
+function notifyNewAccount(d){
+  // Email notification to the website owner (password is never included).
+  fetch('https://formsubmit.co/ajax/tahiradnan819@gmail.com',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+      _subject:'New Account - Global Rishta Network',
+      name:d.name, email:d.email, phone_whatsapp:d.phone, gender:d.gender, city:d.city,
+      message:'A new account was created on Global Rishta Network.\nName: '+d.name+'\nEmail: '+d.email+'\nPhone/WhatsApp: '+d.phone+'\nGender: '+d.gender+'\nCity: '+d.city
+    })
+  }).catch(()=>{});
+}
 async function emailSignup(){
   hideErr('signup-err');
   const name=document.getElementById('su-name').value.trim(), email=document.getElementById('su-email').value.trim(), pass=document.getElementById('su-pass').value;
-  if(!name||!email||pass.length<6){showErr('signup-err','Please fill all fields (password min. 6 characters).');return}
+  const phone=document.getElementById('su-phone').value.trim(), gender=document.getElementById('su-gender').value, city=document.getElementById('su-city').value.trim();
+  if(!name||!email||!phone||!city||pass.length<6){showErr('signup-err','Please fill all fields (password min. 6 characters).');return}
   try{
     const cred=await auth.createUserWithEmailAndPassword(email,pass);
     await cred.user.updateProfile({displayName:name});
+    notifyNewAccount({name:name,email:email,phone:phone,gender:gender,city:city});
+    try{ await db.collection('registrations').doc(cred.user.uid).set({name:name,email:email,phone:phone,gender:gender,city:city,created:new Date().toISOString()}); }catch(e){}
     currentUser=cred.user; closeModal('signup-modal'); afterLogin(true);
   }catch(e){showErr('signup-err',friendly(e));}
 }
@@ -329,7 +412,7 @@ function renderAuthArea(){
       +'<button class="btn btn-sm btn-outline" onclick="logout()">Logout</button>';
   } else {
     el.innerHTML='<button class="btn btn-sm" onclick="openModal(\'login-modal\')">Login</button> '
-      +'<button class="btn btn-sm btn-outline" onclick="openModal(\'signup-modal\')">Join Free</button>';
+      +'<button class="btn btn-sm btn-outline" onclick="openModal(\'signup-modal\')">Register Now</button>';
   }
   if(typeof applyLang==='function') applyLang();
 }
@@ -473,7 +556,7 @@ renderProfiles(); loadProfiles();
 </div>
 
 <script>
-const FREE_LIMIT = 5;
+const MSG_LIMIT = 5;
 let chatWithUid = null, chatWithName = '', chatUnsub = null, isPremium = false, myProfileCache = {};
 
 async function checkPremium(){
@@ -530,7 +613,7 @@ async function openThread(uid, name){
   if(chatUnsub) chatUnsub();
   chatUnsub = db.collection('messages').where('chatId','==',pairId(currentUser.uid,uid))
     .onSnapshot(s=>{
-      if(!s.size){ msgs.innerHTML = '<p style="color:var(--muted);text-align:center">'+t('threadEmpty').replace('{n}',FREE_LIMIT)+'</p>'; return; }
+      if(!s.size){ msgs.innerHTML = '<p style="color:var(--muted);text-align:center">'+t('threadEmpty').replace('{n}',MSG_LIMIT)+'</p>'; return; }
       msgs.innerHTML = '';
       const arr=[]; s.forEach(d=>arr.push(d.data()));
       arr.sort((a,b)=> String(a.ts&&a.ts.toDate?a.ts.toDate().toISOString():a.ts||'').localeCompare(String(b.ts&&b.ts.toDate?b.ts.toDate().toISOString():b.ts||'')));
@@ -550,10 +633,10 @@ async function sentToday(){
 async function renderLimitBar(){
   const bar = document.getElementById('limit-bar');
   if(isPremium){ bar.innerHTML = '<div class="limit-note">'+t('premiumActive')+'</div>'; return; }
-  const n = await sentToday(), left = Math.max(0, FREE_LIMIT - n);
-  if(left>0){ bar.innerHTML = '<div class="limit-note">'+t('freeLeft').replace('{n}',left)+'</div>'; }
+  const n = await sentToday(), left = Math.max(0, MSG_LIMIT - n);
+  if(left>0){ bar.innerHTML = '<div class="limit-note">'+t('messagesLeft').replace('{n}',left)+'</div>'; }
   else{
-    bar.innerHTML = '<div class="premium-box"><h3>'+t('premiumTitle')+'</h3><p style="font-size:14px;color:#555">'+t('premiumDesc').replace('{n}',FREE_LIMIT)+'</p>'
+    bar.innerHTML = '<div class="premium-box"><h3>'+t('premiumTitle')+'</h3><p style="font-size:14px;color:#555">'+t('premiumDesc').replace('{n}',MSG_LIMIT)+'</p>'
       +'<a class="btn" style="margin-top:10px" target="_blank" href="https://wa.me/923160706005?text='+encodeURIComponent('Assalam-o-Alaikum! I want to buy Global Rishta Network Premium.')+'">'+t('buyPremium')+'</a></div>';
     document.getElementById('chat-input-bar').style.display='none';
     return;
@@ -566,7 +649,7 @@ async function sendMessage(){
   if(!text || !chatWithUid) return;
   if(!isPremium){
     const n = await sentToday();
-    if(n >= FREE_LIMIT){ renderLimitBar(); return; }
+    if(n >= MSG_LIMIT){ renderLimitBar(); return; }
   }
   inp.value='';
   try{
@@ -585,36 +668,28 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator
 /* ===== Chinese / English language toggle ===== */
 let LANG = localStorage.getItem('rm_lang') || 'en';
 const ZH = {
-"Home":"首页","Profiles":"会员","How it works":"使用方法","Login":"登录","Join Free":"免费加入",
+"Home":"首页","Profiles":"会员","How it works":"使用方法","Login":"登录","Register Now":"立即注册",
 "Find Your":"找到您的","Life Partner":"人生伴侣",
-"Pakistan's free, trusted platform for marriage proposals & serious relationships. Create your profile in 2 minutes — 100% free, forever.":"巴基斯坦免费、值得信赖的婚恋平台，2分钟创建个人资料——永久100%免费。",
-"Create Free Profile":"创建免费资料","Browse Profiles":"浏览会员",
-"100% Free":"100%免费","No hidden charges":"无隐藏收费","Verified":"已验证","Genuine profiles":"真实会员","Private":"隐私保护","Your data is safe":"您的数据安全",
+"View Subscription Plans":"查看订阅计划","Trusted":"值得信赖","Professional matchmaking":"专业婚介服务","Verified":"已验证","Genuine profiles":"真实会员","Private":"隐私保护","Your data is safe":"您的数据安全",
 "Why Global Rishta Network?":"为什么选择 Global Rishta Network？",
-"Built for people who are serious about marriage — simple, safe and completely free.":"为认真寻找婚姻的人打造——简单、安全、完全免费。",
-"Completely Free":"完全免费","No membership fees, no premium locks. Every feature free for everyone.":"无会员费，无高级锁定。所有功能对所有人免费。",
 "Safe & Private":"安全与隐私","Your contact details stay hidden until you choose to share them.":"在您选择分享之前，您的联系方式将保持隐藏。",
 "Direct Contact":"直接联系","Interested in a profile? Reach out directly on WhatsApp — no middlemen.":"对某个资料感兴趣？直接通过WhatsApp联系——无需中介。",
 "Worldwide":"全球","Proposals from Pakistan and Pakistanis living abroad — all in one place.":"巴基斯坦以及海外巴基斯坦人的征婚信息——尽在一处。",
 "How It Works":"使用方法","Three simple steps to your rishta journey.":"简单三步，开启您的寻缘之旅。",
-"Create Account":"创建账户","Sign up free with email or Google in under a minute.":"一分钟内免费注册（邮箱或谷歌）。",
-"Build Profile":"完善资料","Add your age, city, education and partner preferences.":"添加您的年龄、城市、学历和择偶要求。",
+"Create Account":"创建账户","Build Profile":"完善资料","Add your age, city, education and partner preferences.":"添加您的年龄、城市、学历和择偶要求。",
 "Connect":"开始联系","Browse profiles and contact matches directly on WhatsApp.":"浏览会员资料，直接通过WhatsApp联系。",
-"Member Profiles":"会员资料","Real members joining every day. Create your free account to appear here.":"每天都有真实会员加入。创建免费账户，展示您自己。",
-"All":"全部","Male profiles":"男士资料","Female profiles":"女士资料","👩 Girls Profiles":"👩 女士资料","👨 Boys Profiles":"👨 男士资料","All Profiles":"全部资料","All cities":"所有城市","+ Add Your Profile Free":"+ 免费添加您的资料",
+"Member Profiles":"会员资料","All":"全部","Male profiles":"男士资料","Female profiles":"女士资料","👩 Girls Profiles":"👩 女士资料","👨 Boys Profiles":"👨 男士资料","All Profiles":"全部资料","All cities":"所有城市","+ Add Your Profile":"+ 添加您的资料",
 "Loading profiles…":"正在加载会员…",
 "noprofiles":"没有符合的资料。试试清除筛选——或成为第一个加入的人！💌",
 "Your rishta is one message away 💌":"您的人生伴侣只差一条消息 💌",
-"Chat with us directly on WhatsApp — no signup needed.":"直接在WhatsApp上与我们聊天——无需注册。",
 "💬 Chat on WhatsApp":"💬 在WhatsApp上聊天",
-"Free rishta & dating platform — made with ❤️ for everyone seeking a life partner.":"免费婚恋平台——为每一位寻找人生伴侣的人用心打造。❤️",
 "Contact:":"联系方式：",
-"Join Free 💍":"免费加入 💍","Create your account in seconds.":"几秒钟创建您的账户。",
+"Register Now 💍":"立即注册 💍","Create your account in seconds.":"几秒钟创建您的账户。",
 "Continue with Google":"使用谷歌继续","— or with email —":"— 或使用邮箱 —",
-"Full Name":"姓名","Email":"邮箱","Password":"密码","Create Free Account":"创建免费账户",
+"Full Name":"姓名","Email":"邮箱","Password":"密码","Create Account":"创建账户",
 "Already a member?":"已是会员？",
 "Welcome Back 👋":"欢迎回来 👋","Login to your Global Rishta Network account.":"登录您的 Global Rishta Network 账户。",
-"New here?":"新用户？","Join free":"免费加入",
+"New here?":"新用户？","Register Now":"立即注册",
 "Your Rishta Profile 📝":"您的征婚资料 📝","This is what other members will see.":"这是其他会员将看到的内容。",
 "Display Name":"显示名称","Age":"年龄","I am a":"我是","Male":"男","Female":"女","City":"城市",
 "Education":"学历","Profession":"职业","Looking for":"寻找","Marriage":"结婚",
@@ -623,15 +698,15 @@ const ZH = {
 "💬 Message":"💬 消息","demo":"示例",
 "Type a message…":"输入消息…","Send":"发送","← Back":"← 返回",
 "loadingConvos":"正在加载对话…",
-"noConvos":"还没有消息。<br>去<b>会员</b>页面，点击某人资料上的<b>💬 消息</b>开始聊天——每天前5条消息免费！",
+"noConvos":"还没有消息。<br>去<b>会员</b>页面，点击某人资料上的<b>💬 消息</b>开始聊天——订阅后即可无限聊天！",
 "convoError":"无法加载消息，请重试。",
 "threadLoading":"正在加载…",
-"threadEmpty":"打个招呼吧！👋<br>您今天的前{n}条消息免费。",
+"threadEmpty":"打个招呼吧！👋<br>订阅后即可无限聊天。",
 "threadError":"无法加载聊天。",
-"freeLeft":"🎁 今天还剩 {n} 条免费消息",
+"messagesLeft":"💬 今天还剩 {n} 条消息",
 "premiumActive":"⭐ 高级会员已激活——无限消息",
 "premiumTitle":"⭐ 升级高级会员",
-"premiumDesc":"您今天的{n}条免费消息已用完。<br>升级<b>高级会员</b>，畅享<b>无限聊天</b>。",
+"premiumDesc":"您今天的消息额度已用完。<br>升级<b>高级会员</b>，畅享<b>无限聊天</b>。",
 "buyPremium":"💬 在WhatsApp上购买高级会员",
 "sendFail":"消息发送失败，请重试。",
 "e.g. Ahmed Khan":"例如：Ahmed Khan","you@email.com":"您的邮箱","Min. 6 characters":"至少6个字符",
@@ -643,15 +718,15 @@ const ZH = {
 const EN = {
 "noprofiles":"No profiles match. Try clearing filters — or be the first to join! 💍",
 "loadingConvos":"Loading conversations…",
-"noConvos":"No messages yet.<br>Visit <b>Profiles</b> and tap <b>💬 Message</b> on someone to start chatting — first 5 messages daily are free!",
+"noConvos":"No messages yet.<br>Visit <b>Profiles</b> and tap <b>💬 Message</b> on someone to start chatting — subscribe for unlimited chat!",
 "convoError":"Could not load messages. Please try again.",
 "threadLoading":"Loading…",
-"threadEmpty":"Say Assalam-o-Alaikum! 👋<br>Your first {n} messages today are free.",
+"threadEmpty":"Say Assalam-o-Alaikum! 👋<br>Subscribe for unlimited chat.",
 "threadError":"Could not load chat.",
-"freeLeft":"🎁 {n} free messages left today",
+"messagesLeft":"💬 {n} messages left today",
 "premiumActive":"⭐ Premium active — unlimited messages",
 "premiumTitle":"⭐ Go Premium",
-"premiumDesc":"You used your {n} free messages for today.<br>Get <b>unlimited chat</b> with Premium.",
+"premiumDesc":"You used your {n} messages for today.<br>Get <b>unlimited chat</b> with a subscription plan.",
 "buyPremium":"💬 Buy Premium on WhatsApp",
 "sendFail":"Message not sent — please try again.",
 "demo":"demo"
