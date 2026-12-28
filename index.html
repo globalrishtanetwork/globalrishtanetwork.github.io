@@ -68,7 +68,26 @@ section{max-width:1100px;margin:auto;padding:56px 20px}
 .gender-tab.active{background:var(--maroon);color:#fff;border-color:var(--maroon)}
 .gender-tab.active .cnt{background:var(--gold);color:#3a2a08}
 .gender-tab.all-tab{flex:0 1 auto;max-width:none;font-size:14px;padding:10px 22px;border-radius:30px;align-self:center}
-.profiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.profiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.poster{background:linear-gradient(180deg,#fff7fb,#fff);border:2px solid #4b1d7a;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(75,29,122,.16)}
+.poster-head{padding:14px 16px 8px;text-align:center;border-bottom:2px solid #f2d7e8}
+.poster-head .brand{font-size:22px;font-weight:900;color:#174a8b}.poster-head .brand span{color:#e46b1e}
+.poster-head .tagline{font-style:italic;color:#555;font-size:13px}
+.poster-no{display:inline-block;background:#4b1d7a;color:#fff;font-weight:800;border-radius:12px;padding:4px 14px;margin-top:8px;font-size:14px}
+.poster-body{display:grid;grid-template-columns:42% 58%;gap:0}
+.poster-photo{min-height:300px;background:linear-gradient(135deg,var(--gold-l),#f6d9e8);display:flex;align-items:center;justify-content:center;font-size:72px;color:#4b1d7a}
+.poster-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-details{padding:14px 16px;font-size:14px}
+.poster-sec{background:#4b1d7a;color:#fff;font-weight:800;border-radius:8px;padding:4px 10px;margin:10px 0 6px;font-size:14px}
+.poster-sec:first-child{margin-top:0}
+.poster-row{display:flex;gap:6px;padding:2px 0}.poster-row b{min-width:108px;color:#333}.poster-row span{color:#222}
+.poster-about{padding:0 16px 12px;font-size:14px;color:#444}
+.poster-foot{background:#4b1d7a;color:#fff;display:flex;justify-content:space-between;gap:10px;padding:10px 16px;font-weight:700;font-size:14px}
+.poster-foot .luck{color:#ffd94d;font-style:italic}
+.poster-actions{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;background:#fff}
+.admin-bar{display:none;background:#fff;border:2px solid #4b1d7a;border-radius:16px;padding:16px 20px;margin:0 auto 22px;max-width:760px;text-align:center}
+.admin-bar.open{display:block}
+@media(max-width:520px){.profiles-grid{grid-template-columns:1fr}.poster-body{grid-template-columns:38% 62%}.poster-row b{min-width:86px}}
 .profile-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.08)}
 .profile-card .ph{height:200px;background:linear-gradient(135deg,var(--gold-l),#e8cfa0);display:flex;align-items:center;justify-content:center;font-size:64px}
 .profile-card .pb{padding:18px}
@@ -193,6 +212,7 @@ footer .foot-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;m
     <select id="filter-city" onchange="renderProfiles()"><option value="">All cities</option></select>
     <button class="btn btn-sm btn-maroon" onclick="openModal('signup-modal')">+ Add Your Profile</button>
   </div>
+  <div class="admin-bar" id="admin-bar"><b style="color:#4b1d7a">Admin Panel</b><p style="font-size:14px;color:#555;margin:6px 0 12px">Add a new profile — it will appear in the poster design automatically, Girls and Boys separate.</p><button class="btn btn-maroon" onclick="openAdminProfile()">+ Add New Profile</button></div>
   <div class="profiles-grid" id="profiles-grid"><p style="color:var(--muted)">Loading profiles…</p></div>
 </section>
 
@@ -261,6 +281,7 @@ footer .foot-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;m
   </div>
   <p style="font-size:14px"><span>Contact:</span> <a href="https://wa.me/923160706005" target="_blank">WhatsApp 00923160706005</a> &nbsp;|&nbsp; <a href="mailto:tahiradnan819@gmail.com">tahiradnan819@gmail.com</a></p>
   <p style="margin-top:10px;font-size:13px;opacity:.85">© Global Rishta Network. All rights reserved.</p>
+  <p style="margin-top:8px"><a href="#" onclick="openModal('admin-modal');return false" style="font-size:13px;opacity:.9">Admin Login</a></p>
 </footer>
 
 <a class="wa-float" href="https://wa.me/923160706005?text=Assalam-o-Alaikum!%20I%20am%20interested%20in%20Global Rishta Network." target="_blank" title="Chat on WhatsApp">💬</a>
@@ -315,6 +336,49 @@ footer .foot-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;m
     <div class="field"><label>Looking for</label><select id="pf-looking"><option>Marriage</option><option>Serious Relationship</option><option>Both</option></select></div>
     <div class="field"><label>About Me</label><textarea id="pf-about" rows="3" placeholder="A few lines about yourself and your ideal partner…"></textarea></div>
     <button class="btn btn-maroon w100" onclick="saveProfile()">Save My Profile</button>
+  </div>
+</div>
+
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-bg" id="admin-modal">
+  <div class="modal">
+    <span class="x" onclick="closeModal('admin-modal')">×</span>
+    <h2>Admin Login</h2><p class="sub">Only the website owner can login here.</p>
+    <div class="err" id="admin-err"></div>
+    <button class="google-btn" onclick="adminGoogleLogin()"><span style="font-size:20px">G</span> Continue with Google</button>
+    <div class="divider">— or with email —</div>
+    <div class="field"><label>Admin Email</label><input id="ad-email" type="email" placeholder="tahiradnan819@gmail.com"></div>
+    <div class="field"><label>Password</label><input id="ad-pass" type="password" placeholder="Your password"></div>
+    <button class="btn btn-maroon w100" onclick="adminEmailLogin()">Admin Login</button>
+  </div>
+</div>
+
+<!-- ADMIN ADD PROFILE MODAL -->
+<div class="modal-bg" id="admin-profile-modal">
+  <div class="modal" style="max-width:560px">
+    <span class="x" onclick="closeModal('admin-profile-modal')">×</span>
+    <h2>Add New Profile</h2><p class="sub">Fill the details — profile will show in poster design automatically.</p>
+    <div class="err" id="ap-err"></div><div class="okmsg" id="ap-ok"></div>
+    <div class="field"><label>Photo</label><input id="ap-photo" type="file" accept="image/*"></div>
+    <div class="field"><label>Full Name *</label><input id="ap-name" placeholder="e.g. Ayesha Khan"></div>
+    <div class="field"><label>Gender *</label><select id="ap-gender"><option value="Female">Female (Girl)</option><option value="Male">Male (Boy)</option></select></div>
+    <div class="field"><label>Age *</label><input id="ap-age" type="number" min="18" max="80" placeholder="e.g. 24"></div>
+    <div class="field"><label>Height</label><input id="ap-height" placeholder="e.g. 5.4 Feet"></div>
+    <div class="field"><label>Religion</label><input id="ap-religion" value="Islam"></div>
+    <div class="field"><label>Nationality</label><input id="ap-nationality" value="Pakistani"></div>
+    <div class="field"><label>City *</label><input id="ap-city" placeholder="e.g. Lahore"></div>
+    <div class="field"><label>Marital Status</label><select id="ap-marital"><option>Single</option><option>Divorced</option><option>Widowed</option></select></div>
+    <div class="field"><label>Education</label><input id="ap-edu" placeholder="e.g. B.A. (Computer Science)"></div>
+    <div class="field"><label>Profession</label><input id="ap-job" placeholder="e.g. Teacher"></div>
+    <div class="field"><label>Father's Name</label><input id="ap-father"></div>
+    <div class="field"><label>Mother's Name</label><input id="ap-mother"></div>
+    <div class="field"><label>Siblings</label><input id="ap-siblings" placeholder="e.g. 2 Brothers, 1 Sister"></div>
+    <div class="field"><label>Partner Age</label><input id="ap-page" placeholder="e.g. 24 - 30 Years"></div>
+    <div class="field"><label>Partner Education</label><input id="ap-pedu" placeholder="e.g. Graduate or Higher"></div>
+    <div class="field"><label>Partner Location</label><input id="ap-ploc" value="Pakistan / Overseas"></div>
+    <div class="field"><label>About Me</label><textarea id="ap-about" rows="3"></textarea></div>
+    <button class="btn btn-maroon w100" onclick="adminSaveProfile()">Add Profile</button>
   </div>
 </div>
 
@@ -397,6 +461,74 @@ function friendly(e){
   if(c.includes('popup'))return 'Popup was blocked — please allow popups and try again.';
   return 'Something went wrong. Please try again.';
 }
+
+const ADMIN_EMAIL='tahiradnan819@gmail.com';
+function isAdmin(){return !!(currentUser && (currentUser.email||'').toLowerCase()===ADMIN_EMAIL);}
+function refreshAdminBar(){const b=document.getElementById('admin-bar'); if(b)b.classList.toggle('open',isAdmin());}
+async function adminEmailLogin(){
+  hideErr('admin-err');
+  const email=document.getElementById('ad-email').value.trim(), pass=document.getElementById('ad-pass').value;
+  if(email.toLowerCase()!==ADMIN_EMAIL){showErr('admin-err','This is not the admin email.');return}
+  if(!pass){showErr('admin-err','Enter password.');return}
+  try{const cred=await auth.signInWithEmailAndPassword(email,pass);currentUser=cred.user;closeModal('admin-modal');renderAuthArea();refreshAdminBar();loadProfiles();document.getElementById('profiles').scrollIntoView({behavior:'smooth'});}
+  catch(e){showErr('admin-err',friendly(e));}
+}
+async function adminGoogleLogin(){
+  hideErr('admin-err');
+  try{const r=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    if((r.user.email||'').toLowerCase()!==ADMIN_EMAIL){await auth.signOut();currentUser=null;showErr('admin-err','This Google account is not the admin.');renderAuthArea();refreshAdminBar();return}
+    currentUser=r.user;closeModal('admin-modal');renderAuthArea();refreshAdminBar();loadProfiles();document.getElementById('profiles').scrollIntoView({behavior:'smooth'});
+  }catch(e){showErr('admin-err',friendly(e));}
+}
+function openAdminProfile(){
+  if(!isAdmin()){openModal('admin-modal');return}
+  document.getElementById('ap-err').style.display='none';document.getElementById('ap-ok').style.display='none';
+  openModal('admin-profile-modal');
+}
+function nextProfileNo(){
+  let max=0; allProfiles.forEach(p=>{const m=String(p.profileNo||'').match(/(\d+)\s*$/); if(m)max=Math.max(max,parseInt(m[1])||0);});
+  return 'GRN-'+String(max+1).padStart(5,'0');
+}
+function readPhotoCompressed(file){
+  return new Promise((resolve,reject)=>{
+    if(!file){resolve('');return}
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{try{
+      const max=720, scale=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas'); c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg',0.82));
+    }catch(e){reject(e)}};
+    img.onerror=reject; img.src=url;
+  });
+}
+async function adminSaveProfile(){
+  const errEl='ap-err', okEl='ap-ok';
+  document.getElementById(errEl).style.display='none';document.getElementById(okEl).style.display='none';
+  if(!isAdmin()){showErr(errEl,'Admin login required.');return}
+  const v=id=>document.getElementById(id).value.trim();
+  const p={profileNo:nextProfileNo(),name:v('ap-name'),gender:v('ap-gender'),age:parseInt(v('ap-age'))||0,
+    height:v('ap-height'),religion:v('ap-religion'),nationality:v('ap-nationality'),city:v('ap-city'),
+    marital:v('ap-marital'),edu:v('ap-edu'),job:v('ap-job'),father:v('ap-father'),mother:v('ap-mother'),
+    siblings:v('ap-siblings'),partnerAge:v('ap-page'),partnerEdu:v('ap-pedu'),partnerLoc:v('ap-ploc'),
+    about:v('ap-about'),looking:'Marriage',adminAdded:true,addedBy:currentUser.email,created:new Date().toISOString()};
+  if(!p.name||!p.age||p.age<18||!p.city){showErr(errEl,'Please fill Name, Age (18+) and City.');return}
+  try{
+    p.photo=await readPhotoCompressed(document.getElementById('ap-photo').files[0]);
+    const ref=await db.collection('profiles').add(p);
+    p.docId=ref.id; allProfiles.unshift(p);
+    const ok=document.getElementById(okEl);ok.textContent='Profile added: '+p.profileNo;ok.style.display='block';
+    setProfileGender(p.gender,document.getElementById(p.gender==='Female'?'tab-girls':'tab-boys'));
+    setTimeout(()=>closeModal('admin-profile-modal'),1000);
+  }catch(e){showErr(errEl,'Could not save profile. ('+(e.code||e.message||'error')+')');}
+}
+async function adminDeleteProfile(docId){
+  if(!isAdmin()||!docId)return;
+  if(!confirm('Delete this profile?'))return;
+  try{await db.collection('profiles').doc(docId).delete(); allProfiles=allProfiles.filter(p=>p.docId!==docId); renderProfiles();}
+  catch(e){alert('Could not delete. ('+(e.code||'error')+')');}
+}
+
 async function afterLogin(isNew){
   myProfile = await loadMyProfile();
   renderAuthArea();
@@ -416,7 +548,7 @@ function renderAuthArea(){
   }
   if(typeof applyLang==='function') applyLang();
 }
-async function logout(){await auth.signOut();currentUser=null;myProfile=null;renderAuthArea();renderProfiles();}
+async function logout(){await auth.signOut();currentUser=null;myProfile=null;renderAuthArea();refreshAdminBar();renderProfiles();}
 function openProfileModal(isNew){
   document.getElementById('profile-err').style.display='none';
   document.getElementById('profile-ok').style.display='none';
@@ -455,7 +587,7 @@ async function loadMyProfile(){
 async function loadProfiles(){
   try{
     const s=await db.collection('profiles').get();
-    allProfiles=s.docs.map(d=>d.data());
+    allProfiles=s.docs.map(d=>Object.assign({docId:d.id},d.data()));
   }catch(e){allProfiles=[];}
   renderProfiles();
 }
@@ -488,25 +620,35 @@ function renderProfiles(){
   const cur=cs.value; cs.innerHTML='<option value="">All cities</option>'+cities.map(c=>'<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>').join('');
   const f=list.filter(p=>(!fg||normGender(p)===fg)&&(!fc||p.city===fc));
   if(!f.length){grid.innerHTML='<p style="color:var(--muted)">'+t('noprofiles')+'</p>';return}
-  grid.innerHTML=f.map(p=>{
+  grid.innerHTML=f.map((p,idx)=>{
     const initial=esc((p.name||'?').trim().charAt(0).toUpperCase());
-    const wa='https://wa.me/923160706005?text='+encodeURIComponent('Assalam-o-Alaikum! I am interested in the profile of '+p.name+' ('+p.city+') on Global Rishta Network.');
+    const wa='https://wa.me/923160706005?text='+encodeURIComponent('Assalam-o-Alaikum! I am interested in profile '+(p.profileNo||p.name)+' ('+p.city+') on Global Rishta Network.');
     const msgBtn = (currentUser && p.uid && p.uid!==currentUser.uid)
-      ? '<button class="btn btn-sm btn-maroon" style="margin-top:12px;margin-left:6px" onclick="startChat(\''+p.uid+'\',\''+esc(p.name).replace(/'/g,"\\'")+'\')">'+t('💬 Message')+'</button>' : '';
-    return '<div class="profile-card"><div class="ph">'+initial+'</div><div class="pb">'
-      +'<h3>'+esc(p.name)+', '+esc(p.age)+'</h3>'
-      +'<div><span class="tag">'+esc(p.gender||'')+'</span><span class="tag">'+esc(p.city||'')+'</span><span class="tag">'+esc(p.looking||'')+'</span></div>'
-      +'<p style="font-size:14px;color:#555;margin:10px 0"><b>'+esc(p.edu||'')+'</b>'+(p.job?' · '+esc(p.job):'')+'</p>'
-      +'<p style="font-size:14px;color:var(--muted)">'+esc(p.about||'')+'</p>'
-      +'<a class="btn btn-sm" style="background:#25d366;color:#fff;margin-top:12px" target="_blank" href="'+wa+'">WhatsApp</a>'+msgBtn
-      +'</div></div>';
+      ? '<button class="btn btn-sm btn-maroon" onclick="startChat(\''+p.uid+'\',\''+esc(p.name).replace(/'/g,"\\'")+'\')">'+t('💬 Message')+'</button>' : '';
+    const delBtn = (isAdmin() && p.docId) ? '<button class="btn btn-sm" style="background:#a33;color:#fff" onclick="adminDeleteProfile(\''+p.docId+'\')">Delete</button>' : '';
+    const row=(k,val)=>val?'<div class="poster-row"><b>'+k+'</b><span>: '+esc(val)+'</span></div>':'';
+    const photo=p.photo?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'">':initial;
+    return '<div class="poster"><div class="poster-head"><div class="brand">Global Rishta <span>Network</span></div>'
+      +'<div class="tagline">"Connecting Hearts Across the World"</div>'
+      +'<div class="poster-no">Profile No.: '+esc(p.profileNo||('GRN-'+String(idx+1).padStart(5,'0')))+'</div></div>'
+      +'<div class="poster-body"><div class="poster-photo">'+photo+'</div><div class="poster-details">'
+      +'<div class="poster-sec">Personal Details</div>'
+      +row('Name',p.name)+row('Age',p.age?p.age+' Years':'')+row('Height',p.height)+row('Religion',p.religion)
+      +row('Nationality',p.nationality)+row('City',p.city)+row('Marital Status',p.marital)
+      +'<div class="poster-sec">Education &amp; Career</div>'+row('Education',p.edu)+row('Profession',p.job)
+      +((p.father||p.mother||p.siblings)?'<div class="poster-sec">Family Details</div>'+row("Father's Name",p.father)+row("Mother's Name",p.mother)+row('Siblings',p.siblings):'')
+      +((p.partnerAge||p.partnerEdu||p.partnerLoc)?'<div class="poster-sec">Partner Preference</div>'+row('Age',p.partnerAge)+row('Education',p.partnerEdu)+row('Location',p.partnerLoc):'')
+      +'</div></div>'
+      +(p.about?'<div class="poster-about"><b>About Me</b><br>'+esc(p.about)+'</div>':'')
+      +'<div class="poster-actions"><a class="btn btn-sm" style="background:#25d366;color:#fff" target="_blank" href="'+wa+'">WhatsApp</a>'+msgBtn+delBtn+'</div>'
+      +'<div class="poster-foot"><span class="luck">Good Luck!</span><span>Find Your Life Partner...</span></div></div>';
   }).join('');
   if(typeof applyLang==='function') applyLang();
 }
 auth.onAuthStateChanged(async u=>{
   currentUser=u;
   if(u){myProfile=await loadMyProfile();}
-  renderAuthArea(); loadProfiles();
+  renderAuthArea(); refreshAdminBar(); loadProfiles();
 });
 renderProfiles(); loadProfiles();
 </script>

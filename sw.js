@@ -1,4 +1,4 @@
-const CACHE='global-rishta-network-v2';
+const CACHE='global-rishta-network-v3';
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./manifest.json','./images/banner-1.jpg'])).then(()=>self.skipWaiting()));
 });
