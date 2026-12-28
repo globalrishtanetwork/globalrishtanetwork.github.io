@@ -344,7 +344,7 @@ footer .foot-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;m
 <div class="modal-bg" id="admin-modal">
   <div class="modal">
     <span class="x" onclick="closeModal('admin-modal')">×</span>
-    <h2>Admin Login</h2><p class="sub">Only the website owner can login here.</p>
+    <h2>Admin Login</h2><p class="sub">Only the website owner can login here. First time: Register Now with tahiradnan819@gmail.com and make a new password, then login here with that same email and password. Gmail password will not work here.</p>
     <div class="err" id="admin-err"></div>
     <button class="google-btn" onclick="adminGoogleLogin()"><span style="font-size:20px">G</span> Continue with Google</button>
     <div class="divider">— or with email —</div>
@@ -471,14 +471,14 @@ async function adminEmailLogin(){
   if(email.toLowerCase()!==ADMIN_EMAIL){showErr('admin-err','This is not the admin email.');return}
   if(!pass){showErr('admin-err','Enter password.');return}
   try{const cred=await auth.signInWithEmailAndPassword(email,pass);currentUser=cred.user;closeModal('admin-modal');renderAuthArea();refreshAdminBar();loadProfiles();document.getElementById('profiles').scrollIntoView({behavior:'smooth'});}
-  catch(e){showErr('admin-err',friendly(e));}
+  catch(e){showErr('admin-err',(e.code||'').includes('user-not-found')||(e.code||'').includes('invalid-credential')?'Admin account not made yet or wrong password. First Register Now with tahiradnan819@gmail.com and a new password, then login here.':friendly(e));}
 }
 async function adminGoogleLogin(){
   hideErr('admin-err');
   try{const r=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
     if((r.user.email||'').toLowerCase()!==ADMIN_EMAIL){await auth.signOut();currentUser=null;showErr('admin-err','This Google account is not the admin.');renderAuthArea();refreshAdminBar();return}
     currentUser=r.user;closeModal('admin-modal');renderAuthArea();refreshAdminBar();loadProfiles();document.getElementById('profiles').scrollIntoView({behavior:'smooth'});
-  }catch(e){showErr('admin-err',friendly(e));}
+  }catch(e){showErr('admin-err',(e.code||'').includes('unauthorized-domain')?'Google login is not allowed on this website address yet. Please use Admin Email + password below.':friendly(e));}
 }
 function openAdminProfile(){
   if(!isAdmin()){openModal('admin-modal');return}
